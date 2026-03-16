@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Galaxy Radio</title>
+
+<style>
+body{
+font-family:Arial;
+background: radial-gradient(circle at top,#1b2735,#090a0f 80%);
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.panel{
+background:#111;
+padding:30px;
+border-radius:15px;
+max-width:700px;
+margin:auto;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:10px;
+background:#6c5ce7;
+color:white;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+
+li{
+background:#222;
+margin:5px;
+padding:10px;
+border-radius:10px;
+list-style:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>🎛 Panel Galaxy Radio</h1>
+
+<input type="file" id="fileUpload" accept="audio/*">
+<button onclick="addFile()">Subir música</button>
+
+<br>
+
+<input type="text" id="urlInput" placeholder="Link de música">
+<button onclick="addUrl()">Añadir link</button>
+
+<h3>Control Radio</h3>
+<button onclick="start247()">▶ Empezar 24/7</button>
+<button onclick="stop247()">⏹ Parar radio</button>
+
+<br>
+<!-- Botón a index -->
+<a href="index.html"><button>🏠 Volver a la Radio</button></a>
+
+<h3>Playlist</h3>
+<ul id="playlist"></ul>
+
+<audio id="player"></audio>
+
+</div>
+
+<script>
+let playlist = JSON.parse(localStorage.getItem("radio_playlist")) || [];
+let player=document.getElementById("player");
+let index=0;
+
+function save(){
+localStorage.setItem("radio_playlist",JSON.stringify(playlist));
+}
+
+function render(){
+let list=document.getElementById("playlist");
+list.innerHTML="";
+playlist.forEach((track,i)=>{
+let li=document.createElement("li");
+li.innerHTML = track.name + " <button onclick='removeTrack("+i+")'>❌</button>";
+list.appendChild(li);
+});
+}
+
+function addFile(){
+let file=document.getElementById("fileUpload").files[0];
+if(!file) return;
+let url=URL.createObjectURL(file);
+playlist.push({name:file.name,url:url});
+save();
+render();
+}
+
+function addUrl(){
+let url=document.getElementById("urlInput").value;
+if(!url) return;
+playlist.push({name:url,url:url});
+save();
+render();
+}
+
+function removeTrack(i){
+playlist.splice(i,1);
+save();
+render();
+}
+
+function start247(){
+localStorage.setItem("radio_on","true");
+player.src=playlist[0].url;
+player.play();
+}
+
+function stop247(){
+localStorage.setItem("radio_on","false");
+player.pause();
+}
+
+render();
+</script>
+
+</body>
+</html>

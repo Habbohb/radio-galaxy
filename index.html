@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galaxy Radio</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+color:white;
+background: radial-gradient(circle at top,#1b2735,#090a0f 80%);
+padding:40px;
+}
+
+.player{
+background:#111;
+padding:25px;
+border-radius:15px;
+display:inline-block;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:#6c5ce7;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🌌 Galaxy Radio</h1>
+
+<div class="player">
+<audio id="player" controls></audio>
+</div>
+
+<br>
+
+<!-- Botón a login -->
+<a href="login.html"><button>⚙️ Ir al Panel Admin</button></a>
+
+<script>
+let playlist = JSON.parse(localStorage.getItem("radio_playlist")) || [];
+let player=document.getElementById("player");
+let index=0;
+
+function checkRadio(){
+let radioOn = localStorage.getItem("radio_on");
+if(radioOn==="true" && playlist.length>0){
+if(player.src===""){
+player.src=playlist[index].url;
+player.play();
+}
+}
+}
+
+setInterval(checkRadio,1000);
+
+player.addEventListener("ended",()=>{
+index=(index+1)%playlist.length;
+player.src=playlist[index].url;
+player.play();
+});
+</script>
+
+</body>
+</html>

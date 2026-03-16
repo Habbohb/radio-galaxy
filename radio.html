@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Escuchar Galaxy Radio</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#000;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📻 Escuchando Galaxy Radio</h1>
+
+<audio id="player" controls autoplay></audio>
+
+<script>
+
+let playlist = JSON.parse(localStorage.getItem("radio_playlist")) || [];
+let radioOn = localStorage.getItem("radio_on");
+let player=document.getElementById("player");
+let i=0;
+
+if(radioOn==="true" && playlist.length>0){
+
+player.src=playlist[0].url;
+player.play();
+
+}
+
+player.addEventListener("ended",()=>{
+
+i=(i+1)%playlist.length;
+
+player.src=playlist[i].url;
+
+player.play();
+
+});
+
+</script>
+
+</body>
+</html>

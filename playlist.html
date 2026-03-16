@@ -1,0 +1,28 @@
+<!-- ========================= -->
+<!-- playlist.html -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Playlist</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:40px}
+li{background:#222;margin:5px;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🎵 Playlist Radio</h1>
+<ul id="list"></ul>
+
+<script>
+let playlist = JSON.parse(localStorage.getItem('radio_playlist')) || [];
+let list=document.getElementById('list');
+playlist.forEach(track=>{
+let li=document.createElement('li');
+li.textContent=track.name;
+list.appendChild(li);
+});
+</script>
+</body>
+</html>
